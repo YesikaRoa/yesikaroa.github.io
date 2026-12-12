@@ -10,13 +10,27 @@ const techStack = [
   { icon: '</>', label: 'JavaScript' },
   { icon: '⚛', label: 'React.js' },
   { icon: '▲', label: 'Next.js' },
+  { icon: '🐍', label: 'Python' },
   { icon: '⬡', label: 'Node.js' },
+  { icon: '⚡', label: 'Reflex' },
   { icon: '🗄', label: 'PostgreSQL' },
-  { icon: '▲', label: 'Prisma ORM' },
   { icon: '☁', label: 'AWS' },
-  { icon: '🤖', label: 'IA (Claude, Gemini, Groq)' },
-  { icon: '🔄', label: 'n8n' },
+  { icon: '🐳', label: 'Docker' },
+  { icon: '🤖', label: 'Applied AI' },
 ]
+
+const starParticles = Array.from({ length: 36 }, (_, index) => {
+  const angle = (index * 137.5 * Math.PI) / 180
+  const distance = 28 + (index % 7) * 12
+
+  return {
+    x: `${Math.cos(angle) * distance}vw`,
+    y: `${Math.sin(angle) * distance}vh`,
+    size: `${1 + (index % 3) * 0.6}px`,
+    duration: `${4 + (index % 4) * 1.1}s`,
+    delay: `${-((index * 0.47) % 6)}s`,
+  }
+})
 
 const translations = {
   es: {
@@ -102,19 +116,20 @@ const translations = {
       cvBtnDesc: 'Ver historial completo de roles y proyectos'
     },
     skillsData: {
-      Frontend: ['JavaScript (ES6+)', 'TypeScript', 'React.js', 'Next.js', 'HTML5', 'CSS3', 'Tailwind CSS', 'CoreUI'],
-      'Backend & Orquestación': ['Node.js', 'Express', 'Cloudflare Workers', 'n8n (Automatización de flujos)', 'Prisma ORM', 'Swagger', 'Redis Cloud', 'Cloudinary'],
-      'Bases de Datos': ['PostgreSQL', 'Neon DB', 'MySQL', 'MongoDB', 'TablePlus', 'dbdiagram.io', 'DBeaver', 'dbgin'],
-      'Cloud & DevOps': ['AWS (EC2, S3, RDS, Lambda, CloudWatch)', 'GitHub Actions', 'Docker', 'Git', 'VirtualBox (Kali Linux)'],
-      'IA & Herramientas': ['Cursor AI', 'lovabled.dev', 'Google AI Studio API', 'Claude', 'Groq LLM', 'v0 by Vercel', 'Prompt Engineering', 'Antigravity', 'Visual Studio Code', 'Codex', 'Insomnia', 'Postman', 'Jest', 'Vitest'],
-      Gestión: ['SCRUM', 'Jira', 'Confluence', 'Trello', 'Slack'],
+      Frontend: ['JavaScript (ES6+)', 'TypeScript', 'React.js', 'Next.js', 'HTML5', 'CSS3', 'Tailwind CSS'],
+      'Backend e integraciones': ['Python', 'Node.js', 'Express.js', 'Reflex', 'REST APIs', 'Meta Graph API', 'Prisma ORM', 'Mongoose', 'Zod', 'Swagger / OpenAPI', 'Cloudflare Workers', 'n8n'],
+      'Bases de datos y almacenamiento': ['PostgreSQL', 'MongoDB', 'MySQL', 'Redis', 'Neon DB', 'AWS RDS', 'Cloudflare R2', 'Cloudinary', 'SeaweedFS (S3)'],
+      'Cloud y DevOps': ['AWS (EC2, S3, Lambda, CloudWatch)', 'Docker', 'Docker Compose', 'Nginx', 'Git', 'GitHub Actions'],
+      'IA aplicada': ['Integración de LLM', 'Gemini API', 'Anthropic (Claude)', 'Groq', 'Seedream', 'Prompt Engineering'],
+      'Desarrollo asistido por IA': ['Cursor AI', 'Claude Code', 'OpenAI Codex', 'OpenCode', 'Antigravity', 'v0 by Vercel', 'Lovable'],
+      'Testing y gestión de proyectos': ['Jest', 'Vitest', 'Postman', 'Insomnia', 'SCRUM', 'Jira', 'Linear', 'Meegle', 'Lark', 'Confluence', 'Trello', 'Slack', 'GitHub'],
     },
     skillsSection: {
       title: 'Habilidades Técnicas',
     },
     educationSection: {
       title: 'Educación',
-      degree: 'Ingeniería de Sistemas (2021 – 2026)'
+      degree: 'Ingeniería de Sistemas | Egresada – título en trámite'
     },
     footer: {
       note: 'Ingeniera de Sistemas y Desarrolladora Full-Stack especializada en soluciones de software escalables.',
@@ -211,19 +226,20 @@ const translations = {
       cvBtnDesc: 'View full history of roles and projects'
     },
     skillsData: {
-      Frontend: ['JavaScript (ES6+)', 'TypeScript', 'React.js', 'Next.js', 'HTML5', 'CSS3', 'Tailwind CSS', 'CoreUI'],
-      'Backend & Orchestration': ['Node.js', 'Express', 'Cloudflare Workers', 'n8n (Flow Automation)', 'Prisma ORM', 'Swagger', 'Redis Cloud', 'Cloudinary'],
-      'Databases': ['PostgreSQL', 'Neon DB', 'MySQL', 'MongoDB', 'TablePlus', 'dbdiagram.io', 'DBeaver', 'dbgin'],
-      'Cloud & DevOps': ['AWS (EC2, S3, RDS, Lambda, CloudWatch)', 'GitHub Actions', 'Docker', 'Git', 'VirtualBox (Kali Linux)'],
-      'AI & Tools': ['Cursor AI', 'lovabled.dev', 'Google AI Studio API', 'Claude', 'Groq LLM', 'v0 by Vercel', 'Prompt Engineering', 'Antigravity', 'Visual Studio Code', 'Codex', 'Insomnia', 'Postman', 'Jest', 'Vitest'],
-      Management: ['SCRUM', 'Jira', 'Confluence', 'Trello', 'Slack'],
+      Frontend: ['JavaScript (ES6+)', 'TypeScript', 'React.js', 'Next.js', 'HTML5', 'CSS3', 'Tailwind CSS'],
+      'Backend & Integrations': ['Python', 'Node.js', 'Express.js', 'Reflex', 'REST APIs', 'Meta Graph API', 'Prisma ORM', 'Mongoose', 'Zod', 'Swagger / OpenAPI', 'Cloudflare Workers', 'n8n'],
+      'Databases & Storage': ['PostgreSQL', 'MongoDB', 'MySQL', 'Redis', 'Neon DB', 'AWS RDS', 'Cloudflare R2', 'Cloudinary', 'SeaweedFS (S3)'],
+      'Cloud & DevOps': ['AWS (EC2, S3, Lambda, CloudWatch)', 'Docker', 'Docker Compose', 'Nginx', 'Git', 'GitHub Actions'],
+      'Applied AI': ['LLM integration', 'Gemini API', 'Anthropic (Claude)', 'Groq', 'Seedream', 'Prompt Engineering'],
+      'AI-assisted Development': ['Cursor AI', 'Claude Code', 'OpenAI Codex', 'OpenCode', 'Antigravity', 'v0 by Vercel', 'Lovable'],
+      'Testing & Project Management': ['Jest', 'Vitest', 'Postman', 'Insomnia', 'SCRUM', 'Jira', 'Linear', 'Meegle', 'Lark', 'Confluence', 'Trello', 'Slack', 'GitHub'],
     },
     skillsSection: {
       title: 'Technical Skills',
     },
     educationSection: {
       title: 'Education',
-      degree: 'Systems Engineering (2021 – 2026)'
+      degree: 'Systems Engineering | Graduate – degree pending'
     },
     footer: {
       note: 'Systems Engineer and Full-Stack Developer specialized in scalable software solutions.',
@@ -351,7 +367,23 @@ export default function Page() {
   return (
     <>
       {/* Background warp animation */}
-      <div className="bg-warp" aria-hidden="true" />
+      <div className="bg-warp" aria-hidden="true">
+        <div className="starfield">
+          {starParticles.map((star, index) => (
+            <span
+              key={index}
+              className="star-particle"
+              style={{
+                '--star-x': star.x,
+                '--star-y': star.y,
+                '--star-size': star.size,
+                '--star-duration': star.duration,
+                '--star-delay': star.delay,
+              } as React.CSSProperties}
+            />
+          ))}
+        </div>
+      </div>
 
       <div className="site-shell">
         {/* ── Header ── */}
@@ -413,7 +445,7 @@ export default function Page() {
                     {techStack.map(({ icon, label }) => (
                       <span key={label} className="stack-chip">
                         <span className="stack-chip-icon" style={{ fontSize: '12px' }}>{icon}</span>
-                        {label}
+                        {lang === 'es' && label === 'Applied AI' ? 'IA aplicada' : label}
                       </span>
                     ))}
                   </div>
