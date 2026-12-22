@@ -40,7 +40,7 @@ const translations = {
       about: 'Sobre mí'
     },
     hero: {
-      eyebrow: 'Ingeniera de Sistemas  ||  Full Stack Developer',
+      eyebrow: 'Ingeniera de Sistemas en formación  ||  Full Stack Developer',
       greeting: 'Hey, ',
       name: 'Yesika',
       here: ' aquí 👋.',
@@ -129,10 +129,10 @@ const translations = {
     },
     educationSection: {
       title: 'Educación',
-      degree: 'Ingeniería de Sistemas | Egresada – título en trámite'
+      degree: 'Ingeniería de Sistemas'
     },
     footer: {
-      note: 'Ingeniera de Sistemas y Desarrolladora Full-Stack especializada en soluciones de software escalables.',
+      note: 'Ingeniera de Sistemas en formación y Desarrolladora Full-Stack especializada en soluciones de software escalables.',
     },
     modal: {
       title: 'Descargar Curriculum Vitae',
@@ -150,7 +150,7 @@ const translations = {
       about: 'About me'
     },
     hero: {
-      eyebrow: 'Systems Engineer  ||  Full Stack Developer',
+      eyebrow: 'Systems Engineering Student  ||  Full Stack Developer',
       greeting: 'Hey, ',
       name: 'Yesika',
       here: ' here 👋.',
@@ -239,10 +239,10 @@ const translations = {
     },
     educationSection: {
       title: 'Education',
-      degree: 'Systems Engineering | Graduate – degree pending'
+      degree: 'Systems Engineering'
     },
     footer: {
-      note: 'Systems Engineer and Full-Stack Developer specialized in scalable software solutions.',
+      note: 'Systems Engineering student and Full-Stack Developer specializing in scalable software solutions.',
     },
     modal: {
       title: 'Download Curriculum Vitae',
